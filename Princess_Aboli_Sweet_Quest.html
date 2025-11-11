@@ -22,7 +22,7 @@
         --pink: #f9a8d4;
         --cream: #fef6df;
         --navy: #1f1c3d;
-        --card-bg: rgba(255, 255, 255, 0.9);
+        --card-bg: rgba(255, 255, 255, 0.92);
         --shadow: 0 20px 45px rgba(31, 28, 61, 0.25);
         font-size: 16px;
       }
@@ -34,6 +34,11 @@
         -webkit-tap-highlight-color: transparent;
       }
 
+      button,
+      canvas {
+        touch-action: manipulation;
+      }
+
       body {
         font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
         color: var(--navy);
@@ -41,6 +46,10 @@
         min-height: 100vh;
         overflow-x: hidden;
         overflow-y: auto;
+      }
+
+      body.modal-open {
+        overflow: hidden;
       }
 
       .stars {
@@ -71,122 +80,159 @@
         }
       }
 
-      main.layout {
+      .intro-screen,
+      .game-screen {
         position: relative;
         z-index: 1;
-        display: flex;
-        flex-direction: column;
-        gap: 24px;
-        padding: clamp(24px, 5vw, 48px) clamp(16px, 4vw, 48px) clamp(140px, 14vh, 200px);
-        max-width: 1200px;
-        margin: 0 auto;
+        min-height: 100vh;
+        padding: clamp(32px, 6vw, 60px) clamp(18px, 5vw, 64px) clamp(140px, 16vh, 220px);
+        display: none;
+        align-items: center;
+        justify-content: center;
       }
 
-      .sidebar,
-      .stage-area {
+      .intro-card {
+        max-width: 540px;
+        width: 100%;
         background: var(--card-bg);
-        border-radius: 28px;
+        border-radius: 32px;
+        padding: clamp(28px, 6vw, 48px);
         box-shadow: var(--shadow);
-        padding: clamp(18px, 2vw, 28px);
-        backdrop-filter: blur(16px);
-      }
-
-      .sidebar {
+        backdrop-filter: blur(18px);
         display: flex;
         flex-direction: column;
         gap: 18px;
+        text-align: left;
       }
 
-      .sidebar header p {
-        font-size: 0.9rem;
-        letter-spacing: 0.08em;
+      .intro-card .tag {
         text-transform: uppercase;
-        color: var(--violet);
+        letter-spacing: 0.12em;
         font-weight: 700;
+        color: var(--violet);
+        font-size: 0.95rem;
       }
 
-      .sidebar header h1 {
-        font-size: clamp(1.5rem, 4vw, 2.2rem);
-        line-height: 1.25;
-        margin-top: 6px;
+      .intro-card h1 {
+        font-size: clamp(2rem, 6vw, 2.8rem);
+        line-height: 1.15;
       }
 
-      .sidebar .description {
-        font-size: 1rem;
-        line-height: 1.6;
+      .intro-card .lead {
+        font-size: 1.05rem;
+        line-height: 1.7;
         color: #3a3468;
       }
 
-      .sidebar .progress-card {
-        border-radius: 20px;
-        background: linear-gradient(135deg, rgba(122, 95, 240, 0.12), rgba(122, 95, 240, 0.4));
-        padding: 18px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        color: var(--violet-dark);
-        font-weight: 700;
-        font-size: 1rem;
-      }
-
-      .sidebar .progress-card span {
-        font-size: 2.2rem;
-        color: var(--violet);
-      }
-
-      .sidebar h2 {
-        font-size: 1.1rem;
-        color: var(--violet-dark);
-        margin-bottom: 8px;
-      }
-
-      .keepsake-list {
+      .intro-highlights {
         list-style: none;
         display: flex;
         flex-direction: column;
         gap: 10px;
-        max-height: 260px;
-        overflow-y: auto;
-        padding-right: 6px;
+        color: #4a3e82;
+        font-weight: 600;
+        font-size: 0.95rem;
       }
 
-      .keepsake-list::-webkit-scrollbar {
-        width: 6px;
+      .intro-highlights li::before {
+        content: '✨';
+        margin-right: 8px;
       }
 
-      .keepsake-list::-webkit-scrollbar-thumb {
-        background: rgba(122, 95, 240, 0.45);
-        border-radius: 8px;
+      .intro-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
       }
 
-      .keepsake-list li {
-        background: rgba(255, 255, 255, 0.85);
-        border-radius: 16px;
-        padding: 12px 16px;
+      .primary-btn,
+      .secondary-btn,
+      .ghost-btn {
+        border: none;
+        border-radius: 999px;
+        padding: 14px 28px;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        text-decoration: none;
+        text-align: center;
+      }
+
+      .primary-btn {
+        background: linear-gradient(135deg, #7a5ff0 0%, #f472c3 100%);
+        color: white;
+        box-shadow: 0 18px 36px rgba(122, 95, 240, 0.35);
+      }
+
+      .secondary-btn {
+        background: #f3ecff;
+        color: var(--violet-dark);
+        box-shadow: 0 14px 28px rgba(122, 95, 240, 0.2);
+      }
+
+      .ghost-btn {
+        background: rgba(122, 95, 240, 0.12);
+        color: var(--violet-dark);
+        box-shadow: none;
+      }
+
+      .primary-btn:active,
+      .secondary-btn:active,
+      .ghost-btn:active {
+        transform: scale(0.97);
+      }
+
+      body:not(.game-active) .intro-screen {
+        display: flex;
+      }
+
+      body.game-active .game-screen {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(20px, 4vw, 36px);
+        align-items: center;
+      }
+
+      .game-header {
+        width: min(960px, 100%);
         display: flex;
         align-items: center;
-        gap: 14px;
-        box-shadow: 0 6px 18px rgba(122, 95, 240, 0.18);
+        justify-content: space-between;
+        gap: 12px;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 24px;
+        padding: clamp(12px, 2vw, 20px) clamp(16px, 3vw, 26px);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(12px);
       }
 
-      .keepsake-list li .icon {
-        font-size: 1.4rem;
-      }
-
-      .keepsake-list li .text {
+      .progress-chip {
         display: flex;
         flex-direction: column;
         gap: 4px;
       }
 
-      .keepsake-list li .text strong {
-        font-size: 0.95rem;
-        color: var(--violet-dark);
+      .progress-chip .label {
+        font-size: 0.85rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: #5a4d9a;
+        font-weight: 700;
       }
 
-      .keepsake-list li .text span {
-        font-size: 0.85rem;
-        color: #585189;
+      .progress-chip .value {
+        font-size: 1.7rem;
+        font-weight: 800;
+        color: var(--violet);
+      }
+
+      main.layout {
+        width: min(960px, 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: clamp(20px, 3vw, 32px);
       }
 
       .stage-area {
@@ -197,10 +243,10 @@
       }
 
       .stage-frame {
-        background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.65));
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.7));
         border-radius: 28px;
         padding: clamp(12px, 2vw, 20px);
-        box-shadow: inset 0 4px 20px rgba(255, 255, 255, 0.6);
+        box-shadow: inset 0 6px 28px rgba(255, 255, 255, 0.6);
         position: relative;
       }
 
@@ -227,16 +273,15 @@
           'left . right'
           '. down .';
         gap: 12px;
-        margin-top: 4px;
       }
 
       .control-btn {
-        width: 58px;
-        height: 58px;
+        width: 60px;
+        height: 60px;
         border-radius: 50%;
         border: none;
         background: linear-gradient(145deg, #ffffff, #ece9ff);
-        box-shadow: 0 12px 30px rgba(122, 95, 240, 0.25);
+        box-shadow: 0 14px 30px rgba(122, 95, 240, 0.25);
         font-size: 22px;
         color: var(--violet-dark);
         cursor: pointer;
@@ -245,7 +290,7 @@
 
       .control-btn:active {
         transform: translateY(2px) scale(0.97);
-        box-shadow: 0 8px 18px rgba(122, 95, 240, 0.22);
+        box-shadow: 0 10px 20px rgba(122, 95, 240, 0.2);
       }
 
       #btn-up {
@@ -261,7 +306,8 @@
         grid-area: down;
       }
 
-      .message-overlay {
+      .message-overlay,
+      .keepsake-modal {
         position: fixed;
         inset: 0;
         display: none;
@@ -269,18 +315,20 @@
         justify-content: center;
         background: rgba(20, 12, 50, 0.65);
         z-index: 50;
-        padding: 20px;
+        padding: 28px;
       }
 
-      .message-overlay.active {
+      .message-overlay.active,
+      .keepsake-modal.active {
         display: flex;
       }
 
-      .message-card {
+      .message-card,
+      .keepsake-card {
         background: linear-gradient(180deg, rgba(255, 255, 255, 0.97), rgba(255, 255, 255, 0.87));
         border-radius: 28px;
-        padding: clamp(22px, 4vw, 34px);
-        max-width: 420px;
+        padding: clamp(24px, 4vw, 36px);
+        max-width: 440px;
         width: 100%;
         text-align: center;
         color: var(--navy);
@@ -289,7 +337,13 @@
         overflow: hidden;
       }
 
-      .message-card::after {
+      .keepsake-card {
+        max-width: 520px;
+        text-align: left;
+      }
+
+      .message-card::after,
+      .keepsake-card::after {
         content: '';
         position: absolute;
         inset: -30% 10%;
@@ -298,58 +352,80 @@
         opacity: 0.6;
       }
 
-      .message-icon {
-        font-size: clamp(2.4rem, 5vw, 3.2rem);
-        margin-bottom: 12px;
-      }
-
-      .message-title {
-        font-size: clamp(1.4rem, 4vw, 1.8rem);
-        font-weight: 800;
-        color: var(--violet-dark);
-        margin-bottom: 12px;
-      }
-
-      .message-body {
-        font-size: 1rem;
-        line-height: 1.65;
-        color: #3a3468;
-        margin-bottom: 22px;
-      }
-
-      .message-actions {
-        display: flex;
-        gap: 12px;
-        justify-content: center;
-        flex-wrap: wrap;
-      }
-
-      .primary-btn,
-      .secondary-btn {
+      .modal-close {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
         border: none;
-        border-radius: 999px;
-        padding: 12px 26px;
-        font-size: 1rem;
-        font-weight: 700;
-        cursor: pointer;
-        transition: transform 0.17s ease;
-      }
-
-      .primary-btn {
-        background: linear-gradient(135deg, #7a5ff0 0%, #f472c3 100%);
-        color: white;
-        box-shadow: 0 14px 30px rgba(122, 95, 240, 0.4);
-      }
-
-      .secondary-btn {
-        background: #f3ecff;
+        background: rgba(122, 95, 240, 0.12);
         color: var(--violet-dark);
-        box-shadow: 0 12px 24px rgba(122, 95, 240, 0.25);
+        font-size: 1.2rem;
+        cursor: pointer;
       }
 
-      .primary-btn:active,
-      .secondary-btn:active {
-        transform: scale(0.97);
+      .keepsake-card h2 {
+        font-size: 1.4rem;
+        margin-bottom: 10px;
+        color: var(--violet-dark);
+      }
+
+      .keepsake-card p.hint {
+        font-size: 0.95rem;
+        color: #5a4d9a;
+        margin-bottom: 16px;
+      }
+
+      .keepsake-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        max-height: 300px;
+        overflow-y: auto;
+        padding-right: 6px;
+      }
+
+      .keepsake-list::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      .keepsake-list::-webkit-scrollbar-thumb {
+        background: rgba(122, 95, 240, 0.45);
+        border-radius: 6px;
+      }
+
+      .keepsake-list li {
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 18px;
+        padding: 14px 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        box-shadow: 0 10px 24px rgba(122, 95, 240, 0.18);
+        color: #4a3e82;
+      }
+
+      .keepsake-list li .icon {
+        font-size: 1.4rem;
+      }
+
+      .keepsake-list li .text {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .keepsake-list li .text strong {
+        font-size: 1rem;
+        color: var(--violet-dark);
+      }
+
+      .keepsake-list li.empty {
+        justify-content: center;
+        font-weight: 600;
       }
 
       .fairy-speech {
@@ -439,53 +515,37 @@
         }
       }
 
-      @media (min-width: 960px) {
-        main.layout {
-          flex-direction: row;
+      @media (max-width: 900px) {
+        .game-header {
+          flex-direction: column;
           align-items: stretch;
+          text-align: center;
         }
 
-        .sidebar {
-          width: 320px;
-          flex-shrink: 0;
-          height: fit-content;
+        .intro-card {
+          text-align: center;
         }
 
-        .stage-area {
-          flex: 1;
+        .intro-highlights li::before {
+          margin-right: 4px;
         }
       }
 
-      @media (max-width: 820px) {
-        .stage-frame {
-          padding: 12px;
-        }
-
-        .controls {
-          gap: 10px;
-        }
-
-        .control-btn {
-          width: 52px;
-          height: 52px;
-        }
-      }
       @media (max-width: 720px) {
-        main.layout {
+        .game-screen {
           padding-bottom: clamp(160px, 20vh, 220px);
-          gap: 20px;
         }
-        .stage-area {
-          align-items: center;
-        }
+
         #game-canvas {
           width: min(88vw, 420px);
           height: min(88vw, 420px);
         }
+
         .controls {
           grid-template-areas: 'left up right' '. down .';
           gap: 12px;
         }
+
         .control-btn {
           width: 54px;
           height: 54px;
@@ -497,6 +557,7 @@
           width: min(86vw, 360px);
           height: min(86vw, 360px);
         }
+
         .control-btn {
           width: 50px;
           height: 50px;
@@ -514,48 +575,59 @@
   <body>
     <div class="stars" id="stars"></div>
 
-    <main class="layout">
-      <aside class="sidebar">
-        <header>
-          <p>For Aboli ✨</p>
-          <h1>Princess Aboli's Sweet Quest</h1>
-        </header>
-        <p class="description">
-          Guide Princess Aboli and her sparkly puppy through the royal garden to collect every
-          magical treat. Each one holds a keepsake reminding you how loved, strong, and irreplaceable
-          you are.
+    <section class="intro-screen" id="intro-screen">
+      <div class="intro-card">
+        <p class="tag">For Aboli ✨</p>
+        <h1>Princess Aboli's Sweet Quest</h1>
+        <p class="lead">
+          A cozy little kingdom built just for you. Wander with Princess Aboli and her sparkly pup,
+          collect enchanted treats, and unlock keepsakes that remind you how loved, strong, and utterly
+          irreplaceable you are.
         </p>
-        <div class="progress-card">
-          <div>Magical treats discovered</div>
-          <span id="sidebar-progress">0 / 10</span>
+        <ul class="intro-highlights">
+          <li>10 magical treats, each hiding a heartfelt note from your best friend</li>
+          <li>Fairy hype squad shouting compliments every time you walk by</li>
+          <li>Pixel-perfect garden with glowing fountain, dessert corners, and butterfly sparkles</li>
+          <li>Built for your iPhone—swipe, tap, and play anywhere, anytime</li>
+        </ul>
+        <div class="intro-actions">
+          <button class="primary-btn" id="start-quest">Start the quest</button>
+          <button class="ghost-btn" id="preview-keepsakes">See the vibes</button>
         </div>
-        <section class="keepsakes">
-          <h2>Unlocked keepsakes</h2>
-          <ul class="keepsake-list" id="keepsake-list">
-            <li class="empty">
-              <div class="icon">💌</div>
-              <div class="text">
-                <strong>Nothing yet...</strong>
-                <span>Collect the glowing treats to fill this journal.</span>
-              </div>
-            </li>
-          </ul>
-        </section>
-      </aside>
+      </div>
+    </section>
 
-      <section class="stage-area">
-        <div class="stage-frame">
-          <canvas id="game-canvas" width="512" height="512" role="application" aria-label="Charming pixel garden with treats"></canvas>
-          <p id="canvas-caption">Treats found: <span id="treats-count">0</span>/10</p>
+    <section class="game-screen" id="game-screen">
+      <header class="game-header">
+        <button class="ghost-btn" id="view-intro">⟵ Intro</button>
+        <div class="progress-chip">
+          <span class="label">Magical treats discovered</span>
+          <span class="value" id="sidebar-progress">0 / 10</span>
         </div>
-        <div class="controls">
-          <button class="control-btn" id="btn-up" aria-label="Move up">▲</button>
-          <button class="control-btn" id="btn-left" aria-label="Move left">◀</button>
-          <button class="control-btn" id="btn-right" aria-label="Move right">▶</button>
-          <button class="control-btn" id="btn-down" aria-label="Move down">▼</button>
+        <button class="ghost-btn" id="open-keepsakes">Keepsake journal</button>
+      </header>
+
+      <main class="layout">
+        <div class="stage-area">
+          <div class="stage-frame">
+            <canvas
+              id="game-canvas"
+              width="512"
+              height="512"
+              role="application"
+              aria-label="Charming pixel garden with treats"
+            ></canvas>
+            <p id="canvas-caption">Treats found: <span id="treats-count">0</span>/10</p>
+          </div>
+          <div class="controls">
+            <button class="control-btn" id="btn-up" data-direction="up" aria-label="Move up">▲</button>
+            <button class="control-btn" id="btn-left" data-direction="left" aria-label="Move left">◀</button>
+            <button class="control-btn" id="btn-right" data-direction="right" aria-label="Move right">▶</button>
+            <button class="control-btn" id="btn-down" data-direction="down" aria-label="Move down">▼</button>
+          </div>
         </div>
-      </section>
-    </main>
+      </main>
+    </section>
 
     <div class="message-overlay" id="message-overlay">
       <div class="message-card">
@@ -581,6 +653,15 @@
           <button class="secondary-btn" id="revisit-journal">Reread keepsakes</button>
           <button class="primary-btn" id="restart-game">Play again</button>
         </div>
+      </div>
+    </div>
+
+    <div class="keepsake-modal" id="keepsake-modal" aria-modal="true" role="dialog">
+      <div class="keepsake-card">
+        <button class="modal-close" id="close-keepsakes" aria-label="Close journal">×</button>
+        <h2>Unlocked Keepsakes</h2>
+        <p class="hint" id="keepsake-hint">Collect the glowing treats to fill this journal.</p>
+        <ul class="keepsake-list" id="keepsake-list"></ul>
       </div>
     </div>
 
@@ -704,18 +785,15 @@
 
       const FINAL_MESSAGE_DELAY = 160;
 
-      const game = {
-        player: { x: 7, y: 12, direction: 'north' },
-        puppy: { x: 7, y: 13, direction: 'north' },
-        treats: [],
-        fairies: [],
-        decorations: DECORATIONS,
-        sprites: {},
-        treatsCollected: 0,
-        discovered: [],
-        hasShownFinal: false,
-        lastFairySpeech: 0
-      };
+      const introScreen = document.getElementById('intro-screen');
+      const gameScreen = document.getElementById('game-screen');
+      const startQuestBtn = document.getElementById('start-quest');
+      const previewKeepsakesBtn = document.getElementById('preview-keepsakes');
+      const viewIntroBtn = document.getElementById('view-intro');
+      const openKeepsakesBtn = document.getElementById('open-keepsakes');
+      const closeKeepsakesBtn = document.getElementById('close-keepsakes');
+      const keepsakeModal = document.getElementById('keepsake-modal');
+      const keepsakeHintEl = document.getElementById('keepsake-hint');
 
       const canvas = document.getElementById('game-canvas');
       const ctx = canvas.getContext('2d');
@@ -729,8 +807,23 @@
       const messageIcon = document.getElementById('message-icon');
       const messageTitle = document.getElementById('message-title');
       const messageBody = document.getElementById('message-body');
-      const fairySpeechEl = document.getElementById('fairy-speech');
+      const messageClose = document.getElementById('message-close');
       const finalOverlay = document.getElementById('final-overlay');
+      const revisitJournalBtn = document.getElementById('revisit-journal');
+      const restartGameBtn = document.getElementById('restart-game');
+      const fairySpeechEl = document.getElementById('fairy-speech');
+
+      const game = {
+        player: { x: 7, y: 12, direction: 'north' },
+        puppy: { x: 7, y: 13, direction: 'north' },
+        treats: [],
+        fairies: [],
+        decorations: DECORATIONS,
+        sprites: {},
+        treatsCollected: 0,
+        hasShownFinal: false,
+        lastFairySpeech: 0
+      };
 
       let messageCloseCallback = null;
       let pendingFinalCelebration = false;
@@ -750,14 +843,13 @@
       }
 
       function spawnButterflies() {
-        const container = document.querySelector('main.layout');
-        const butterflyEmojis = ['🦋', '🦋', '🦋'];
-        butterflyEmojis.forEach((emoji, index) => {
+        const container = document.body;
+        ['🦋', '🦋', '🦋'].forEach((emoji, index) => {
           const butterfly = document.createElement('div');
           butterfly.className = 'butterfly';
           butterfly.textContent = emoji;
-          butterfly.style.left = 40 + index * 120 + 'px';
-          butterfly.style.top = 120 + index * 60 + 'px';
+          butterfly.style.left = 60 + index * 120 + 'px';
+          butterfly.style.top = 160 + index * 70 + 'px';
           butterfly.style.animationDelay = index * 1.6 + 's';
           container.appendChild(butterfly);
         });
@@ -773,43 +865,12 @@
       }
 
       async function loadSprites() {
-        const spritePromises = [];
-        ['south', 'north', 'west', 'east'].forEach((dir) => {
-          spritePromises.push(
-            loadImage(`assets/characters/princess_${dir}.png`).then((img) => {
-              game.sprites[`princess_${dir}`] = img;
-            })
-          );
-          spritePromises.push(
-            loadImage(`assets/characters/puppy_${dir}.png`).then((img) => {
-              game.sprites[`puppy_${dir}`] = img;
-            })
-          );
-        });
-
-        spritePromises.push(
-          loadImage('assets/characters/fairy_south.png').then((img) => {
-            game.sprites.fairy = img;
+        const entries = Object.entries(SPRITES_DATA).map(([key, dataUrl]) =>
+          loadImage(dataUrl).then((img) => {
+            game.sprites[key] = img;
           })
         );
-
-        TREAT_CONFIGS.forEach(({ key }) => {
-          spritePromises.push(
-            loadImage(`assets/treats/${key}.png`).then((img) => {
-              game.sprites[key] = img;
-            })
-          );
-        });
-
-        ['fountain', 'blossom_tree', 'bush', 'dessert_table'].forEach((key) => {
-          spritePromises.push(
-            loadImage(`assets/environment/${key}.png`).then((img) => {
-              game.sprites[key] = img;
-            })
-          );
-        });
-
-        await Promise.all(spritePromises);
+        await Promise.all(entries);
       }
 
       function resetGameState() {
@@ -828,13 +889,14 @@
         }));
         game.fairies = FAIRY_POSITIONS.map((pos) => ({ x: pos.x, y: pos.y }));
         game.treatsCollected = 0;
-        game.discovered = [];
         game.hasShownFinal = false;
         pendingFinalCelebration = false;
         updateProgressUI();
         updateKeepsakeJournal();
         messageOverlay.classList.remove('active');
         finalOverlay.classList.remove('active');
+        keepsakeModal.classList.remove('active');
+        document.body.classList.remove('modal-open');
       }
 
       function updateProgressUI() {
@@ -846,19 +908,19 @@
         const collected = game.treats.filter((t) => t.collected);
         keepsakeListEl.innerHTML = '';
         if (collected.length === 0) {
-          const li = document.createElement('li');
-          li.className = 'empty';
-          li.innerHTML = `
-            <div class="icon">💌</div>
-            <div class="text">
-              <strong>Nothing yet...</strong>
-              <span>Collect the glowing treats to fill this journal.</span>
-            </div>
-          `;
-          keepsakeListEl.appendChild(li);
+          keepsakeListEl.innerHTML = `
+            <li class="empty">
+              <div class="icon">💌</div>
+              <div class="text">
+                <strong>Nothing yet…</strong>
+                <span>Collect the glowing treats to fill this journal.</span>
+              </div>
+            </li>`;
+          keepsakeHintEl.textContent = 'Collect the glowing treats to fill this journal.';
           return;
         }
 
+        keepsakeHintEl.textContent = 'Tap any keepsake to reread the note anytime you like.';
         collected.forEach((treat) => {
           const li = document.createElement('li');
           li.innerHTML = `
@@ -866,8 +928,7 @@
             <div class="text">
               <strong>${treat.title}</strong>
               <span>${treat.body}</span>
-            </div>
-          `;
+            </div>`;
           keepsakeListEl.appendChild(li);
         });
       }
@@ -886,9 +947,7 @@
           }
         }
 
-        // pond
         ctx.save();
-        ctx.translate(0, 0);
         ctx.fillStyle = '#9bd4ff';
         ctx.beginPath();
         ctx.ellipse(4.5 * TILE_SIZE, 10.5 * TILE_SIZE, 2.2 * TILE_SIZE, 1.4 * TILE_SIZE, 0, 0, Math.PI * 2);
@@ -898,16 +957,14 @@
         ctx.stroke();
         ctx.restore();
 
-        // flower sparkles around pond
         ctx.fillStyle = '#f9a8d4';
-        const flowerSpots = [
+        [
           [3, 9],
           [6, 11],
           [5, 9],
           [4, 12],
           [2, 8]
-        ];
-        flowerSpots.forEach(([fx, fy]) => {
+        ].forEach(([fx, fy]) => {
           ctx.beginPath();
           ctx.arc(fx * TILE_SIZE + 10, fy * TILE_SIZE + 8, 5, 0, Math.PI * 2);
           ctx.fill();
@@ -1036,7 +1093,7 @@
 
         showMessage(treat, () => {
           if (pendingFinalCelebration && !game.hasShownFinal) {
-            setTimeout(() => showFinalCelebration(), FINAL_MESSAGE_DELAY);
+            setTimeout(showFinalCelebration, FINAL_MESSAGE_DELAY);
           }
         });
       }
@@ -1064,7 +1121,7 @@
         messageCloseCallback = onClose || null;
       }
 
-      document.getElementById('message-close').addEventListener('click', () => {
+      messageClose.addEventListener('click', () => {
         messageOverlay.classList.remove('active');
         const callback = messageCloseCallback;
         messageCloseCallback = null;
@@ -1079,20 +1136,46 @@
         finalOverlay.classList.add('active');
       }
 
-      document.getElementById('restart-game').addEventListener('click', () => {
+      restartGameBtn.addEventListener('click', () => {
         finalOverlay.classList.remove('active');
         resetGameState();
       });
 
-      document.getElementById('revisit-journal').addEventListener('click', () => {
+      revisitJournalBtn.addEventListener('click', () => {
         finalOverlay.classList.remove('active');
-        keepsakeListEl.scrollTo({ top: 0, behavior: 'smooth' });
+        openKeepsakeModal();
       });
 
-      document.getElementById('btn-up').addEventListener('click', () => movePlayer(0, -1));
-      document.getElementById('btn-down').addEventListener('click', () => movePlayer(0, 1));
-      document.getElementById('btn-left').addEventListener('click', () => movePlayer(-1, 0));
-      document.getElementById('btn-right').addEventListener('click', () => movePlayer(1, 0));
+      function handleDirection(direction) {
+        switch (direction) {
+          case 'up':
+            movePlayer(0, -1);
+            break;
+          case 'down':
+            movePlayer(0, 1);
+            break;
+          case 'left':
+            movePlayer(-1, 0);
+            break;
+          case 'right':
+            movePlayer(1, 0);
+            break;
+        }
+      }
+
+      const controlButtons = document.querySelectorAll('.control-btn');
+      controlButtons.forEach((btn) => {
+        const direction = btn.dataset.direction;
+        btn.addEventListener('click', () => handleDirection(direction));
+        btn.addEventListener(
+          'touchstart',
+          (event) => {
+            event.preventDefault();
+            handleDirection(direction);
+          },
+          { passive: false }
+        );
+      });
 
       document.addEventListener('keydown', (event) => {
         if (messageOverlay.classList.contains('active') || finalOverlay.classList.contains('active')) {
@@ -1141,25 +1224,101 @@
       canvas.addEventListener(
         'touchend',
         (event) => {
+          event.preventDefault();
           const touch = event.changedTouches[0];
           const dx = touch.clientX - touchStartX;
           const dy = touch.clientY - touchStartY;
           if (Math.abs(dx) < 24 && Math.abs(dy) < 24) return;
           if (Math.abs(dx) > Math.abs(dy)) {
-            movePlayer(dx > 0 ? 1 : -1, 0);
+            handleDirection(dx > 0 ? 'right' : 'left');
           } else {
-            movePlayer(0, dy > 0 ? 1 : -1);
+            handleDirection(dy > 0 ? 'down' : 'up');
           }
         },
-        { passive: true }
+        { passive: false }
       );
 
-      async function startGame() {
+      startQuestBtn.addEventListener('click', () => {
+        document.body.classList.add('game-active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      previewKeepsakesBtn.addEventListener('click', () => {
+        openKeepsakeModal();
+      });
+
+      viewIntroBtn.addEventListener('click', () => {
+        document.body.classList.remove('game-active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      function openKeepsakeModal() {
+        keepsakeModal.classList.add('active');
+        document.body.classList.add('modal-open');
+      }
+
+      function closeKeepsakeModal() {
+        keepsakeModal.classList.remove('active');
+        document.body.classList.remove('modal-open');
+      }
+
+      openKeepsakesBtn.addEventListener('click', openKeepsakeModal);
+      closeKeepsakesBtn.addEventListener('click', closeKeepsakeModal);
+      keepsakeModal.addEventListener('click', (event) => {
+        if (event.target === keepsakeModal) {
+          closeKeepsakeModal();
+        }
+      });
+
+      document.addEventListener(
+        'touchend',
+        (event) => {
+          const now = Date.now();
+          if (!document.lastTouchTime) {
+            document.lastTouchTime = now;
+            return;
+          }
+          if (now - document.lastTouchTime <= 300) {
+            event.preventDefault();
+          }
+          document.lastTouchTime = now;
+        },
+        { passive: false }
+      );
+
+      const SPRITES_DATA = {
+        princess_south: 'assets/characters/princess_south.png',
+        princess_north: 'assets/characters/princess_north.png',
+        princess_west: 'assets/characters/princess_west.png',
+        princess_east: 'assets/characters/princess_east.png',
+        puppy_south: 'assets/characters/puppy_south.png',
+        puppy_north: 'assets/characters/puppy_north.png',
+        puppy_west: 'assets/characters/puppy_west.png',
+        puppy_east: 'assets/characters/puppy_east.png',
+        fairy: 'assets/characters/fairy_south.png',
+        cupcake: 'assets/treats/cupcake.png',
+        donut: 'assets/treats/donut.png',
+        icecream: 'assets/treats/icecream.png',
+        cookie: 'assets/treats/cookie.png',
+        candy: 'assets/treats/candy.png',
+        macaron: 'assets/treats/macaron.png',
+        cakeslice: 'assets/treats/cakeslice.png',
+        lollipop: 'assets/treats/lollipop.png',
+        chocolate: 'assets/treats/chocolate.png',
+        starcookie: 'assets/treats/starcookie.png',
+        fountain: 'assets/environment/fountain.png',
+        blossom_tree: 'assets/environment/blossom_tree.png',
+        bush: 'assets/environment/bush.png',
+        dessert_table: 'assets/environment/dessert_table.png'
+      };
+
+      function startGame() {
         createStars();
         spawnButterflies();
         resetGameState();
-        await loadSprites();
-        gameLoop();
+        Promise.resolve(loadSprites()).then(() => {
+          gameLoop();
+        });
       }
 
       startGame();
