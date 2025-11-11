@@ -1,0 +1,6 @@
+# macOS cruft
+.DS_Store
+
+# Cursor / IDE artifacts
+.cursor/
+.vscode/

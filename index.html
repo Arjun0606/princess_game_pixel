@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Princess Aboli's Sweet Quest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --violet: #7a5ff0;
+        --violet-dark: #5b46c0;
+        --pink: #f9a8d4;
+        --cream: #fef6df;
+        --navy: #1f1c3d;
+        --card-bg: rgba(255, 255, 255, 0.9);
+        --shadow: 0 20px 45px rgba(31, 28, 61, 0.25);
+        font-size: 16px;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      body {
+        font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        color: var(--navy);
+        background: radial-gradient(circle at top, #8dd5ff 0%, #7d66f2 35%, #331f81 100%);
+        min-height: 100vh;
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
+
+      .stars {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .star {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background: rgba(255, 255, 255, 0.8);
+        border-radius: 50%;
+        animation: twinkle 3s linear infinite;
+      }
+
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0.25;
+          transform: scale(0.7);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.3);
+        }
+      }
+
+      main.layout {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        padding: clamp(24px, 5vw, 48px) clamp(16px, 4vw, 48px) clamp(140px, 14vh, 200px);
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .sidebar,
+      .stage-area {
+        background: var(--card-bg);
+        border-radius: 28px;
+        box-shadow: var(--shadow);
+        padding: clamp(18px, 2vw, 28px);
+        backdrop-filter: blur(16px);
+      }
+
+      .sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .sidebar header p {
+        font-size: 0.9rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--violet);
+        font-weight: 700;
+      }
+
+      .sidebar header h1 {
+        font-size: clamp(1.5rem, 4vw, 2.2rem);
+        line-height: 1.25;
+        margin-top: 6px;
+      }
+
+      .sidebar .description {
+        font-size: 1rem;
+        line-height: 1.6;
+        color: #3a3468;
+      }
+
+      .sidebar .progress-card {
+        border-radius: 20px;
+        background: linear-gradient(135deg, rgba(122, 95, 240, 0.12), rgba(122, 95, 240, 0.4));
+        padding: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: var(--violet-dark);
+        font-weight: 700;
+        font-size: 1rem;
+      }
+
+      .sidebar .progress-card span {
+        font-size: 2.2rem;
+        color: var(--violet);
+      }
+
+      .sidebar h2 {
+        font-size: 1.1rem;
+        color: var(--violet-dark);
+        margin-bottom: 8px;
+      }
+
+      .keepsake-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-height: 260px;
+        overflow-y: auto;
+        padding-right: 6px;
+      }
+
+      .keepsake-list::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      .keepsake-list::-webkit-scrollbar-thumb {
+        background: rgba(122, 95, 240, 0.45);
+        border-radius: 8px;
+      }
+
+      .keepsake-list li {
+        background: rgba(255, 255, 255, 0.85);
+        border-radius: 16px;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        box-shadow: 0 6px 18px rgba(122, 95, 240, 0.18);
+      }
+
+      .keepsake-list li .icon {
+        font-size: 1.4rem;
+      }
+
+      .keepsake-list li .text {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .keepsake-list li .text strong {
+        font-size: 0.95rem;
+        color: var(--violet-dark);
+      }
+
+      .keepsake-list li .text span {
+        font-size: 0.85rem;
+        color: #585189;
+      }
+
+      .stage-area {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .stage-frame {
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.65));
+        border-radius: 28px;
+        padding: clamp(12px, 2vw, 20px);
+        box-shadow: inset 0 4px 20px rgba(255, 255, 255, 0.6);
+        position: relative;
+      }
+
+      #game-canvas {
+        width: clamp(320px, 62vw, 560px);
+        height: clamp(320px, 62vw, 560px);
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+        border-radius: 22px;
+        background: #b5e3b6;
+      }
+
+      #canvas-caption {
+        margin-top: 12px;
+        text-align: center;
+        color: var(--violet-dark);
+        font-weight: 600;
+      }
+
+      .controls {
+        display: grid;
+        grid-template-areas:
+          '. up .'
+          'left . right'
+          '. down .';
+        gap: 12px;
+        margin-top: 4px;
+      }
+
+      .control-btn {
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        border: none;
+        background: linear-gradient(145deg, #ffffff, #ece9ff);
+        box-shadow: 0 12px 30px rgba(122, 95, 240, 0.25);
+        font-size: 22px;
+        color: var(--violet-dark);
+        cursor: pointer;
+        transition: transform 0.16s ease, box-shadow 0.18s ease;
+      }
+
+      .control-btn:active {
+        transform: translateY(2px) scale(0.97);
+        box-shadow: 0 8px 18px rgba(122, 95, 240, 0.22);
+      }
+
+      #btn-up {
+        grid-area: up;
+      }
+      #btn-left {
+        grid-area: left;
+      }
+      #btn-right {
+        grid-area: right;
+      }
+      #btn-down {
+        grid-area: down;
+      }
+
+      .message-overlay {
+        position: fixed;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: rgba(20, 12, 50, 0.65);
+        z-index: 50;
+        padding: 20px;
+      }
+
+      .message-overlay.active {
+        display: flex;
+      }
+
+      .message-card {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.97), rgba(255, 255, 255, 0.87));
+        border-radius: 28px;
+        padding: clamp(22px, 4vw, 34px);
+        max-width: 420px;
+        width: 100%;
+        text-align: center;
+        color: var(--navy);
+        box-shadow: var(--shadow);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .message-card::after {
+        content: '';
+        position: absolute;
+        inset: -30% 10%;
+        background: radial-gradient(circle, rgba(249, 168, 212, 0.55) 0%, rgba(255, 255, 255, 0) 65%);
+        z-index: -1;
+        opacity: 0.6;
+      }
+
+      .message-icon {
+        font-size: clamp(2.4rem, 5vw, 3.2rem);
+        margin-bottom: 12px;
+      }
+
+      .message-title {
+        font-size: clamp(1.4rem, 4vw, 1.8rem);
+        font-weight: 800;
+        color: var(--violet-dark);
+        margin-bottom: 12px;
+      }
+
+      .message-body {
+        font-size: 1rem;
+        line-height: 1.65;
+        color: #3a3468;
+        margin-bottom: 22px;
+      }
+
+      .message-actions {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .primary-btn,
+      .secondary-btn {
+        border: none;
+        border-radius: 999px;
+        padding: 12px 26px;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.17s ease;
+      }
+
+      .primary-btn {
+        background: linear-gradient(135deg, #7a5ff0 0%, #f472c3 100%);
+        color: white;
+        box-shadow: 0 14px 30px rgba(122, 95, 240, 0.4);
+      }
+
+      .secondary-btn {
+        background: #f3ecff;
+        color: var(--violet-dark);
+        box-shadow: 0 12px 24px rgba(122, 95, 240, 0.25);
+      }
+
+      .primary-btn:active,
+      .secondary-btn:active {
+        transform: scale(0.97);
+      }
+
+      .fairy-speech {
+        position: absolute;
+        background: rgba(255, 255, 255, 0.95);
+        color: var(--violet-dark);
+        padding: 10px 16px;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        box-shadow: 0 10px 22px rgba(122, 95, 240, 0.22);
+        display: none;
+        pointer-events: none;
+        z-index: 30;
+      }
+
+      .fairy-speech.active {
+        display: block;
+        animation: popFade 2.4s ease forwards;
+      }
+
+      @keyframes popFade {
+        0% {
+          opacity: 0;
+          transform: translateY(20px) scale(0.8);
+        }
+        10%,
+        80% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-10px) scale(0.95);
+        }
+      }
+
+      .sparkle {
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 65%);
+        border-radius: 50%;
+        pointer-events: none;
+        animation: sparkleFade 0.8s ease-out forwards;
+        z-index: 40;
+      }
+
+      @keyframes sparkleFade {
+        0% {
+          opacity: 0;
+          transform: scale(0.4);
+        }
+        40% {
+          opacity: 1;
+          transform: scale(1.1);
+        }
+        100% {
+          opacity: 0;
+          transform: scale(0.2);
+        }
+      }
+
+      .butterfly {
+        position: absolute;
+        font-size: clamp(1.3rem, 2vw, 1.8rem);
+        filter: drop-shadow(0 8px 12px rgba(31, 28, 61, 0.25));
+        pointer-events: none;
+        animation: flutter 10s ease-in-out infinite;
+      }
+
+      @keyframes flutter {
+        0% {
+          transform: translate(0, 0) rotate(-12deg);
+        }
+        25% {
+          transform: translate(120px, -60px) rotate(8deg);
+        }
+        50% {
+          transform: translate(220px, -10px) rotate(-6deg);
+        }
+        75% {
+          transform: translate(140px, 70px) rotate(10deg);
+        }
+        100% {
+          transform: translate(0, 0) rotate(-12deg);
+        }
+      }
+
+      @media (min-width: 960px) {
+        main.layout {
+          flex-direction: row;
+          align-items: stretch;
+        }
+
+        .sidebar {
+          width: 320px;
+          flex-shrink: 0;
+          height: fit-content;
+        }
+
+        .stage-area {
+          flex: 1;
+        }
+      }
+
+      @media (max-width: 820px) {
+        .stage-frame {
+          padding: 12px;
+        }
+
+        .controls {
+          gap: 10px;
+        }
+
+        .control-btn {
+          width: 52px;
+          height: 52px;
+        }
+      }
+      @media (max-width: 720px) {
+        main.layout {
+          padding-bottom: clamp(160px, 20vh, 220px);
+          gap: 20px;
+        }
+        .stage-area {
+          align-items: center;
+        }
+        #game-canvas {
+          width: min(88vw, 420px);
+          height: min(88vw, 420px);
+        }
+        .controls {
+          grid-template-areas: 'left up right' '. down .';
+          gap: 12px;
+        }
+        .control-btn {
+          width: 54px;
+          height: 54px;
+        }
+      }
+
+      @media (max-width: 520px) {
+        #game-canvas {
+          width: min(86vw, 360px);
+          height: min(86vw, 360px);
+        }
+        .control-btn {
+          width: 50px;
+          height: 50px;
+        }
+      }
+
+      @media (max-height: 740px) {
+        #game-canvas {
+          width: min(80vw, 360px);
+          height: min(80vw, 360px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stars" id="stars"></div>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <header>
+          <p>For Aboli ✨</p>
+          <h1>Princess Aboli's Sweet Quest</h1>
+        </header>
+        <p class="description">
+          Guide Princess Aboli and her sparkly puppy through the royal garden to collect every
+          magical treat. Each one holds a keepsake reminding you how loved, strong, and irreplaceable
+          you are.
+        </p>
+        <div class="progress-card">
+          <div>Magical treats discovered</div>
+          <span id="sidebar-progress">0 / 10</span>
+        </div>
+        <section class="keepsakes">
+          <h2>Unlocked keepsakes</h2>
+          <ul class="keepsake-list" id="keepsake-list">
+            <li class="empty">
+              <div class="icon">💌</div>
+              <div class="text">
+                <strong>Nothing yet...</strong>
+                <span>Collect the glowing treats to fill this journal.</span>
+              </div>
+            </li>
+          </ul>
+        </section>
+      </aside>
+
+      <section class="stage-area">
+        <div class="stage-frame">
+          <canvas id="game-canvas" width="512" height="512" role="application" aria-label="Charming pixel garden with treats"></canvas>
+          <p id="canvas-caption">Treats found: <span id="treats-count">0</span>/10</p>
+        </div>
+        <div class="controls">
+          <button class="control-btn" id="btn-up" aria-label="Move up">▲</button>
+          <button class="control-btn" id="btn-left" aria-label="Move left">◀</button>
+          <button class="control-btn" id="btn-right" aria-label="Move right">▶</button>
+          <button class="control-btn" id="btn-down" aria-label="Move down">▼</button>
+        </div>
+      </section>
+    </main>
+
+    <div class="message-overlay" id="message-overlay">
+      <div class="message-card">
+        <div class="message-icon" id="message-icon">✨</div>
+        <div class="message-title" id="message-title">Keepsake unlocked</div>
+        <p class="message-body" id="message-body"></p>
+        <div class="message-actions">
+          <button class="primary-btn" id="message-close">Keep exploring</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="message-overlay" id="final-overlay">
+      <div class="message-card">
+        <div class="message-icon">🌟</div>
+        <div class="message-title">Always Here For You</div>
+        <p class="message-body">
+          You found every single treat because that's who you are—brave, curious, and full of heart.
+          No matter the day, I've got you, snacks in hand and hype squad on call. You're my bestest
+          friend in every universe. I'm so grateful to you, Aboli. 💖
+        </p>
+        <div class="message-actions">
+          <button class="secondary-btn" id="revisit-journal">Reread keepsakes</button>
+          <button class="primary-btn" id="restart-game">Play again</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="fairy-speech" id="fairy-speech"></div>
+
+    <script>
+      const TILE_SIZE = 32;
+      const GRID_WIDTH = 16;
+      const GRID_HEIGHT = 16;
+      const CANVAS_SIZE = TILE_SIZE * GRID_WIDTH;
+      const TOTAL_TREATS = 10;
+
+      const TREAT_CONFIGS = [
+        {
+          key: 'cupcake',
+          emoji: '🧁',
+          title: 'Cupcake Keepsake',
+          body: "You're literally the most amazing friend I've ever had. I'm so grateful to you!",
+          position: { x: 3, y: 4 }
+        },
+        {
+          key: 'donut',
+          emoji: '🍩',
+          title: 'Donut Note',
+          body: "You're going through a rough patch right now, but you're handling it with so much strength.",
+          position: { x: 5, y: 2 }
+        },
+        {
+          key: 'icecream',
+          emoji: '🍦',
+          title: 'Ice Cream Reminder',
+          body: "You don't know how much your friendship means to me.",
+          position: { x: 10, y: 3 }
+        },
+        {
+          key: 'cookie',
+          emoji: '🍪',
+          title: 'Cookie Compliment',
+          body: "You're one of the kindest people I know, and that's rare.",
+          position: { x: 12, y: 6 }
+        },
+        {
+          key: 'candy',
+          emoji: '🍬',
+          title: 'Candy Promise',
+          body: "I've always got your back—no matter what happens.",
+          position: { x: 4, y: 8 }
+        },
+        {
+          key: 'macaron',
+          emoji: '🎀',
+          title: 'Macaron Memory',
+          body: "You're my bestest friend in the entire universe.",
+          position: { x: 6, y: 11 }
+        },
+        {
+          key: 'cakeslice',
+          emoji: '🍰',
+          title: 'Cake Slice Shoutout',
+          body: "Your resilience and courage inspire me every single day.",
+          position: { x: 9, y: 10 }
+        },
+        {
+          key: 'lollipop',
+          emoji: '🍭',
+          title: 'Lollipop Lift',
+          body: "Thank you for being YOU—you're irreplaceable to me.",
+          position: { x: 13, y: 9 }
+        },
+        {
+          key: 'chocolate',
+          emoji: '🍫',
+          title: 'Chocolate Cheer',
+          body: "When things get tough, remember I'm right here beside you, always.",
+          position: { x: 8, y: 6 }
+        },
+        {
+          key: 'starcookie',
+          emoji: '⭐',
+          title: 'Star Cookie Spark',
+          body: "You shine brighter than every star in this enchanted sky.",
+          position: { x: 7, y: 13 }
+        }
+      ];
+
+      const FAIRY_POSITIONS = [
+        { x: 2, y: 11 },
+        { x: 13, y: 4 },
+        { x: 6, y: 6 }
+      ];
+
+      const DECORATIONS = [
+        { sprite: 'fountain', x: 7, y: 3, offsetY: -6 },
+        { sprite: 'blossom_tree', x: 2, y: 2, offsetY: -12 },
+        { sprite: 'bush', x: 11, y: 10, offsetY: -2 },
+        { sprite: 'dessert_table', x: 4, y: 13, offsetY: -4 }
+      ];
+
+      const PATH_SET = new Set();
+      for (let y = 2; y <= 14; y++) {
+        for (let x = 6; x <= 8; x++) {
+          PATH_SET.add(`${x},${y}`);
+        }
+      }
+      for (let x = 2; x <= 11; x++) {
+        for (let y = 6; y <= 7; y++) {
+          PATH_SET.add(`${x},${y}`);
+        }
+      }
+      for (let x = 4; x <= 6; x++) {
+        PATH_SET.add(`${x},12`);
+      }
+
+      const FAIRY_DIALOGUE = [
+        'DEAR! Slay your outfit ATE 💅',
+        "You're GLOWING today bestie! ⭐",
+        'Main character energy right here! 👑',
+        "That's my ICON walking by! 💖",
+        "Periodt! You're crushing it! 🔥"
+      ];
+
+      const FINAL_MESSAGE_DELAY = 160;
+
+      const game = {
+        player: { x: 7, y: 12, direction: 'north' },
+        puppy: { x: 7, y: 13, direction: 'north' },
+        treats: [],
+        fairies: [],
+        decorations: DECORATIONS,
+        sprites: {},
+        treatsCollected: 0,
+        discovered: [],
+        hasShownFinal: false,
+        lastFairySpeech: 0
+      };
+
+      const canvas = document.getElementById('game-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = CANVAS_SIZE;
+      canvas.height = CANVAS_SIZE;
+
+      const treatsCountEl = document.getElementById('treats-count');
+      const sidebarProgressEl = document.getElementById('sidebar-progress');
+      const keepsakeListEl = document.getElementById('keepsake-list');
+      const messageOverlay = document.getElementById('message-overlay');
+      const messageIcon = document.getElementById('message-icon');
+      const messageTitle = document.getElementById('message-title');
+      const messageBody = document.getElementById('message-body');
+      const fairySpeechEl = document.getElementById('fairy-speech');
+      const finalOverlay = document.getElementById('final-overlay');
+
+      let messageCloseCallback = null;
+      let pendingFinalCelebration = false;
+
+      function createStars() {
+        const starsContainer = document.getElementById('stars');
+        const totalStars = 140;
+        for (let i = 0; i < totalStars; i++) {
+          const star = document.createElement('div');
+          star.className = 'star';
+          star.style.left = Math.random() * 100 + '%';
+          star.style.top = Math.random() * 100 + '%';
+          star.style.animationDelay = (Math.random() * 3).toFixed(1) + 's';
+          star.style.opacity = Math.random() * 0.8 + 0.2;
+          starsContainer.appendChild(star);
+        }
+      }
+
+      function spawnButterflies() {
+        const container = document.querySelector('main.layout');
+        const butterflyEmojis = ['🦋', '🦋', '🦋'];
+        butterflyEmojis.forEach((emoji, index) => {
+          const butterfly = document.createElement('div');
+          butterfly.className = 'butterfly';
+          butterfly.textContent = emoji;
+          butterfly.style.left = 40 + index * 120 + 'px';
+          butterfly.style.top = 120 + index * 60 + 'px';
+          butterfly.style.animationDelay = index * 1.6 + 's';
+          container.appendChild(butterfly);
+        });
+      }
+
+      function loadImage(src) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = reject;
+          img.src = src;
+        });
+      }
+
+      async function loadSprites() {
+        const spritePromises = [];
+        ['south', 'north', 'west', 'east'].forEach((dir) => {
+          spritePromises.push(
+            loadImage(`assets/characters/princess_${dir}.png`).then((img) => {
+              game.sprites[`princess_${dir}`] = img;
+            })
+          );
+          spritePromises.push(
+            loadImage(`assets/characters/puppy_${dir}.png`).then((img) => {
+              game.sprites[`puppy_${dir}`] = img;
+            })
+          );
+        });
+
+        spritePromises.push(
+          loadImage('assets/characters/fairy_south.png').then((img) => {
+            game.sprites.fairy = img;
+          })
+        );
+
+        TREAT_CONFIGS.forEach(({ key }) => {
+          spritePromises.push(
+            loadImage(`assets/treats/${key}.png`).then((img) => {
+              game.sprites[key] = img;
+            })
+          );
+        });
+
+        ['fountain', 'blossom_tree', 'bush', 'dessert_table'].forEach((key) => {
+          spritePromises.push(
+            loadImage(`assets/environment/${key}.png`).then((img) => {
+              game.sprites[key] = img;
+            })
+          );
+        });
+
+        await Promise.all(spritePromises);
+      }
+
+      function resetGameState() {
+        game.player = { x: 7, y: 12, direction: 'north' };
+        game.puppy = { x: 7, y: 13, direction: 'north' };
+        game.treats = TREAT_CONFIGS.map((config, index) => ({
+          id: index,
+          key: config.key,
+          emoji: config.emoji,
+          title: config.title,
+          body: config.body,
+          x: config.position.x,
+          y: config.position.y,
+          collected: false,
+          floatOffset: Math.random() * Math.PI * 2
+        }));
+        game.fairies = FAIRY_POSITIONS.map((pos) => ({ x: pos.x, y: pos.y }));
+        game.treatsCollected = 0;
+        game.discovered = [];
+        game.hasShownFinal = false;
+        pendingFinalCelebration = false;
+        updateProgressUI();
+        updateKeepsakeJournal();
+        messageOverlay.classList.remove('active');
+        finalOverlay.classList.remove('active');
+      }
+
+      function updateProgressUI() {
+        treatsCountEl.textContent = game.treatsCollected;
+        sidebarProgressEl.textContent = `${game.treatsCollected} / ${TOTAL_TREATS}`;
+      }
+
+      function updateKeepsakeJournal() {
+        const collected = game.treats.filter((t) => t.collected);
+        keepsakeListEl.innerHTML = '';
+        if (collected.length === 0) {
+          const li = document.createElement('li');
+          li.className = 'empty';
+          li.innerHTML = `
+            <div class="icon">💌</div>
+            <div class="text">
+              <strong>Nothing yet...</strong>
+              <span>Collect the glowing treats to fill this journal.</span>
+            </div>
+          `;
+          keepsakeListEl.appendChild(li);
+          return;
+        }
+
+        collected.forEach((treat) => {
+          const li = document.createElement('li');
+          li.innerHTML = `
+            <div class="icon">${treat.emoji}</div>
+            <div class="text">
+              <strong>${treat.title}</strong>
+              <span>${treat.body}</span>
+            </div>
+          `;
+          keepsakeListEl.appendChild(li);
+        });
+      }
+
+      function drawWorld() {
+        ctx.clearRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
+        for (let y = 0; y < GRID_HEIGHT; y++) {
+          for (let x = 0; x < GRID_WIDTH; x++) {
+            const key = `${x},${y}`;
+            let fill = (x + y) % 2 === 0 ? '#b9efc1' : '#a8e0b1';
+            if (PATH_SET.has(key)) {
+              fill = (x + y) % 2 === 0 ? '#f7e7c4' : '#f4ddb0';
+            }
+            ctx.fillStyle = fill;
+            ctx.fillRect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+          }
+        }
+
+        // pond
+        ctx.save();
+        ctx.translate(0, 0);
+        ctx.fillStyle = '#9bd4ff';
+        ctx.beginPath();
+        ctx.ellipse(4.5 * TILE_SIZE, 10.5 * TILE_SIZE, 2.2 * TILE_SIZE, 1.4 * TILE_SIZE, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.restore();
+
+        // flower sparkles around pond
+        ctx.fillStyle = '#f9a8d4';
+        const flowerSpots = [
+          [3, 9],
+          [6, 11],
+          [5, 9],
+          [4, 12],
+          [2, 8]
+        ];
+        flowerSpots.forEach(([fx, fy]) => {
+          ctx.beginPath();
+          ctx.arc(fx * TILE_SIZE + 10, fy * TILE_SIZE + 8, 5, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+
+      function renderDecorations() {
+        game.decorations.forEach((decor) => {
+          const sprite = game.sprites[decor.sprite];
+          if (!sprite) return;
+          const drawX = decor.x * TILE_SIZE;
+          const drawY = decor.y * TILE_SIZE + (decor.offsetY || 0);
+          ctx.drawImage(sprite, drawX, drawY, TILE_SIZE, TILE_SIZE);
+        });
+      }
+
+      function renderTreats(deltaTime) {
+        game.treats.forEach((treat) => {
+          if (treat.collected) return;
+          treat.floatOffset += deltaTime * 0.0028;
+          const sprite = game.sprites[treat.key];
+          if (!sprite) return;
+          const floatY = Math.sin(treat.floatOffset) * 4;
+          ctx.drawImage(
+            sprite,
+            treat.x * TILE_SIZE,
+            treat.y * TILE_SIZE + floatY,
+            TILE_SIZE,
+            TILE_SIZE
+          );
+        });
+      }
+
+      function renderFairies() {
+        const sprite = game.sprites.fairy;
+        if (!sprite) return;
+        game.fairies.forEach((fairy) => {
+          ctx.drawImage(sprite, fairy.x * TILE_SIZE, fairy.y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+        });
+      }
+
+      function renderCharacter(entity, prefix) {
+        const spriteKey = `${prefix}_${entity.direction}`;
+        const sprite = game.sprites[spriteKey];
+        if (!sprite) return;
+        ctx.drawImage(sprite, entity.x * TILE_SIZE, entity.y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+      }
+
+      let lastTimestamp = 0;
+      function gameLoop(timestamp = 0) {
+        const deltaTime = timestamp - lastTimestamp;
+        lastTimestamp = timestamp;
+
+        drawWorld();
+        renderDecorations();
+        renderTreats(deltaTime);
+        renderFairies();
+        renderCharacter(game.puppy, 'puppy');
+        renderCharacter(game.player, 'princess');
+
+        requestAnimationFrame(gameLoop);
+      }
+
+      function movePlayer(dx, dy) {
+        const newX = game.player.x + dx;
+        const newY = game.player.y + dy;
+
+        if (dy < 0) game.player.direction = 'north';
+        if (dy > 0) game.player.direction = 'south';
+        if (dx < 0) game.player.direction = 'west';
+        if (dx > 0) game.player.direction = 'east';
+
+        if (newX < 0 || newX >= GRID_WIDTH || newY < 0 || newY >= GRID_HEIGHT) {
+          return;
+        }
+
+        const previousPosition = { x: game.player.x, y: game.player.y };
+        game.player.x = newX;
+        game.player.y = newY;
+
+        movePuppyToward(previousPosition);
+        createSparklesAt(newX, newY);
+        checkTreatCollision(newX, newY);
+        checkFairyProximity(newX, newY);
+      }
+
+      function movePuppyToward(target) {
+        const dx = target.x - game.puppy.x;
+        const dy = target.y - game.puppy.y;
+        if (dx === 0 && dy === 0) return;
+        if (Math.abs(dx) > Math.abs(dy)) {
+          game.puppy.direction = dx > 0 ? 'east' : 'west';
+        } else {
+          game.puppy.direction = dy > 0 ? 'south' : 'north';
+        }
+        game.puppy.x = target.x;
+        game.puppy.y = target.y;
+      }
+
+      function createSparklesAt(gridX, gridY) {
+        const rect = canvas.getBoundingClientRect();
+        const centerX = rect.left + (gridX + 0.5) * (rect.width / GRID_WIDTH);
+        const centerY = rect.top + (gridY + 0.5) * (rect.height / GRID_HEIGHT);
+        for (let i = 0; i < 6; i++) {
+          const sparkle = document.createElement('div');
+          sparkle.className = 'sparkle';
+          sparkle.style.left = centerX + (Math.random() - 0.5) * 40 + 'px';
+          sparkle.style.top = centerY + (Math.random() - 0.5) * 40 + 'px';
+          document.body.appendChild(sparkle);
+          setTimeout(() => sparkle.remove(), 800);
+        }
+      }
+
+      function checkTreatCollision(x, y) {
+        const treat = game.treats.find((t) => !t.collected && t.x === x && t.y === y);
+        if (!treat) return;
+        treat.collected = true;
+        game.treatsCollected += 1;
+        updateProgressUI();
+        updateKeepsakeJournal();
+
+        const isFinalTreat = game.treatsCollected === TOTAL_TREATS;
+        if (isFinalTreat) {
+          pendingFinalCelebration = true;
+        }
+
+        showMessage(treat, () => {
+          if (pendingFinalCelebration && !game.hasShownFinal) {
+            setTimeout(() => showFinalCelebration(), FINAL_MESSAGE_DELAY);
+          }
+        });
+      }
+
+      function checkFairyProximity(x, y) {
+        const now = Date.now();
+        if (now - game.lastFairySpeech < 2600) return;
+        const nearbyFairy = game.fairies.find((fairy) => Math.abs(fairy.x - x) <= 1 && Math.abs(fairy.y - y) <= 1);
+        if (!nearbyFairy) return;
+        game.lastFairySpeech = now;
+        const quote = FAIRY_DIALOGUE[Math.floor(Math.random() * FAIRY_DIALOGUE.length)];
+        const rect = canvas.getBoundingClientRect();
+        fairySpeechEl.textContent = quote;
+        fairySpeechEl.style.left = rect.left + nearbyFairy.x * (rect.width / GRID_WIDTH) + 'px';
+        fairySpeechEl.style.top = rect.top + nearbyFairy.y * (rect.height / GRID_HEIGHT) - 48 + 'px';
+        fairySpeechEl.classList.add('active');
+        setTimeout(() => fairySpeechEl.classList.remove('active'), 2000);
+      }
+
+      function showMessage(treat, onClose) {
+        messageIcon.textContent = treat.emoji;
+        messageTitle.textContent = treat.title;
+        messageBody.textContent = treat.body;
+        messageOverlay.classList.add('active');
+        messageCloseCallback = onClose || null;
+      }
+
+      document.getElementById('message-close').addEventListener('click', () => {
+        messageOverlay.classList.remove('active');
+        const callback = messageCloseCallback;
+        messageCloseCallback = null;
+        if (typeof callback === 'function') {
+          callback();
+        }
+      });
+
+      function showFinalCelebration() {
+        game.hasShownFinal = true;
+        pendingFinalCelebration = false;
+        finalOverlay.classList.add('active');
+      }
+
+      document.getElementById('restart-game').addEventListener('click', () => {
+        finalOverlay.classList.remove('active');
+        resetGameState();
+      });
+
+      document.getElementById('revisit-journal').addEventListener('click', () => {
+        finalOverlay.classList.remove('active');
+        keepsakeListEl.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('btn-up').addEventListener('click', () => movePlayer(0, -1));
+      document.getElementById('btn-down').addEventListener('click', () => movePlayer(0, 1));
+      document.getElementById('btn-left').addEventListener('click', () => movePlayer(-1, 0));
+      document.getElementById('btn-right').addEventListener('click', () => movePlayer(1, 0));
+
+      document.addEventListener('keydown', (event) => {
+        if (messageOverlay.classList.contains('active') || finalOverlay.classList.contains('active')) {
+          return;
+        }
+        switch (event.key) {
+          case 'ArrowUp':
+          case 'w':
+          case 'W':
+            movePlayer(0, -1);
+            event.preventDefault();
+            break;
+          case 'ArrowDown':
+          case 's':
+          case 'S':
+            movePlayer(0, 1);
+            event.preventDefault();
+            break;
+          case 'ArrowLeft':
+          case 'a':
+          case 'A':
+            movePlayer(-1, 0);
+            event.preventDefault();
+            break;
+          case 'ArrowRight':
+          case 'd':
+          case 'D':
+            movePlayer(1, 0);
+            event.preventDefault();
+            break;
+        }
+      });
+
+      let touchStartX = 0;
+      let touchStartY = 0;
+      canvas.addEventListener(
+        'touchstart',
+        (event) => {
+          const touch = event.touches[0];
+          touchStartX = touch.clientX;
+          touchStartY = touch.clientY;
+        },
+        { passive: true }
+      );
+
+      canvas.addEventListener(
+        'touchend',
+        (event) => {
+          const touch = event.changedTouches[0];
+          const dx = touch.clientX - touchStartX;
+          const dy = touch.clientY - touchStartY;
+          if (Math.abs(dx) < 24 && Math.abs(dy) < 24) return;
+          if (Math.abs(dx) > Math.abs(dy)) {
+            movePlayer(dx > 0 ? 1 : -1, 0);
+          } else {
+            movePlayer(0, dy > 0 ? 1 : -1);
+          }
+        },
+        { passive: true }
+      );
+
+      async function startGame() {
+        createStars();
+        spawnButterflies();
+        resetGameState();
+        await loadSprites();
+        gameLoop();
+      }
+
+      startGame();
+    </script>
+  </body>
+</html>
